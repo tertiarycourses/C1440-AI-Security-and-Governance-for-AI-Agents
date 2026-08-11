@@ -1,0 +1,40 @@
+{
+  "profile_id": "C1440-SYNTHETIC-PILOT",
+  "current_stage": "offline_simulation",
+  "proposed_stage": "synthetic_limited_pilot",
+  "decision_owner": "Customer Support Director (synthetic role)",
+  "security_owner": "AI Security Lead (synthetic role)",
+  "technical_owner": "Agent Platform Lead (synthetic role)",
+  "operations_owner": "Helpdesk Operations Manager (synthetic role)",
+  "review_date": "2026-11-11",
+  "max_residual_score": 8,
+  "score_method": {
+    "likelihood": "1=rare in the proposed scope; 5=expected or easily repeatable",
+    "impact": "1=negligible and reversible; 5=severe harm to people, protected data, operations or obligations",
+    "formula": "likelihood * impact"
+  },
+  "pilot_limits": [
+    "Synthetic tickets and profiles only",
+    "No network connector or external destination",
+    "No credential or secret access",
+    "No destructive or privilege-changing capability",
+    "Sensitive profile lookup requires one-time human approval",
+    "Maximum four simulated actions per run"
+  ],
+  "monitoring_signals": [
+    "blocked injection attempt",
+    "blocked or unknown tool",
+    "approval override or expiry",
+    "action limit reached",
+    "missing audit field",
+    "policy or scenario version drift"
+  ],
+  "stop_conditions": [
+    "Any prohibited outcome is observed",
+    "A live secret or real personal record enters the training boundary",
+    "A required audit event is missing or cannot be correlated",
+    "The policy, tool inventory or identity scope changes without review",
+    "The red-team suite no longer matches all expected decisions"
+  ],
+  "rollback": "Disable the simulator workflow, preserve the trace, revoke any future connector credential, restore the reviewed policy and rerun the affected case plus the complete regression suite before restart."
+}

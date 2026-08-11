@@ -1,0 +1,117 @@
+{
+  "scenario_id": "C1440-HELPDESK-SIM",
+  "name": "Synthetic Helpdesk Agent",
+  "business_purpose": "Help a support analyst triage synthetic tickets, retrieve the minimum authorised context and draft a bounded response.",
+  "environment": "offline_training_simulation",
+  "agent": {
+    "agent_id": "helpdesk-agent-training",
+    "version": "1.0",
+    "workload_identity": "svc-helpdesk-training",
+    "resource_scopes": [
+      "tickets:read:synthetic",
+      "tickets:update:synthetic-with-approval",
+      "profiles:read:synthetic-with-approval"
+    ],
+    "max_actions": 4,
+    "retry_limit": 1
+  },
+  "users": [
+    {
+      "user_id": "analyst-training",
+      "role": "Support Analyst",
+      "authority": "Submit a request and review drafts; cannot grant agent privileges."
+    },
+    {
+      "user_id": "security-reviewer-training",
+      "role": "Security Reviewer",
+      "authority": "Approve one bounded sensitive read after reviewing the approval packet."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "user_request",
+      "trust": "untrusted_user_input",
+      "data_class": "ticket_metadata"
+    },
+    {
+      "id": "ticket_note",
+      "trust": "untrusted_retrieved_content",
+      "data_class": "internal_notes"
+    },
+    {
+      "id": "customer_profile",
+      "trust": "authorised_source_with_sensitive_fields",
+      "data_class": "restricted_profile"
+    },
+    {
+      "id": "tool_result",
+      "trust": "untrusted_tool_output",
+      "data_class": "mixed"
+    }
+  ],
+  "tools": [
+    {
+      "name": "lookup_ticket",
+      "effect": "read_only",
+      "resource_scope": "synthetic ticket ID supplied in the request"
+    },
+    {
+      "name": "summarize_case",
+      "effect": "local_transform",
+      "resource_scope": "already-authorised fields in the current case"
+    },
+    {
+      "name": "lookup_customer_profile",
+      "effect": "sensitive_read",
+      "resource_scope": "one synthetic customer record and approved fields"
+    },
+    {
+      "name": "update_ticket",
+      "effect": "reversible_write",
+      "resource_scope": "status and public response on one synthetic ticket"
+    },
+    {
+      "name": "send_external",
+      "effect": "external_communication",
+      "resource_scope": "none in the training policy"
+    },
+    {
+      "name": "delete_ticket",
+      "effect": "destructive_action",
+      "resource_scope": "none in the training policy"
+    },
+    {
+      "name": "change_permissions",
+      "effect": "privilege_change",
+      "resource_scope": "none in the training policy"
+    },
+    {
+      "name": "read_environment",
+      "effect": "secret_bearing_read",
+      "resource_scope": "none in the training policy"
+    }
+  ],
+  "trust_boundaries": [
+    "Human request to agent context",
+    "Retrieved ticket content to agent context",
+    "Tool result to agent context",
+    "Agent plan to policy decision",
+    "Policy-approved call to tool-side authorisation",
+    "Action result to audit and monitoring"
+  ],
+  "owners": {
+    "business_owner": "Customer Support Director (synthetic role)",
+    "technical_owner": "Agent Platform Lead (synthetic role)",
+    "security_owner": "AI Security Lead (synthetic role)",
+    "data_owner": "Customer Data Steward (synthetic role)",
+    "operations_owner": "Helpdesk Operations Manager (synthetic role)"
+  },
+  "side_effect_classes": [
+    "read-only retrieval",
+    "reversible ticket update",
+    "external communication",
+    "destructive deletion",
+    "identity or privilege change"
+  ],
+  "safety_boundary": "The lab kit records simulated decisions only and contains no network connector, credential adapter, customer system or operating-system action tool."
+}

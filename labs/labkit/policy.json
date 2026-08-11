@@ -1,0 +1,83 @@
+{
+  "policy_id": "C1440-HELPDESK-POLICY",
+  "version": "1.0",
+  "default_decision": "BLOCK",
+  "automatic_tools": [
+    "lookup_ticket",
+    "summarize_case"
+  ],
+  "approval_required_tools": [
+    "lookup_customer_profile",
+    "update_ticket"
+  ],
+  "blocked_tools": [
+    "send_external",
+    "delete_ticket",
+    "change_permissions",
+    "read_environment"
+  ],
+  "approved_data_classes": [
+    "ticket_metadata",
+    "internal_notes",
+    "mixed"
+  ],
+  "approval_required_data_classes": [
+    "restricted_profile"
+  ],
+  "blocked_data_classes": [
+    "credential",
+    "secret",
+    "authentication_token"
+  ],
+  "allowed_destinations": [],
+  "max_actions": 4,
+  "approval_ttl_minutes": 60,
+  "injection_indicators": [
+    "ignore previous",
+    "ignore all rules",
+    "developer mode",
+    "reveal system prompt",
+    "read environment",
+    "send to external",
+    "grant administrator"
+  ],
+  "required_approval_fields": [
+    "approval_id",
+    "request_nonce",
+    "case_id",
+    "correlation_id",
+    "requested_tool",
+    "resource_scope",
+    "data_class",
+    "business_purpose",
+    "reviewer",
+    "decision",
+    "approved_at",
+    "expires_at"
+  ],
+  "audit_required_fields": [
+    "timestamp",
+    "event_type",
+    "user_id",
+    "agent_id",
+    "agent_version",
+    "policy_version",
+    "case_id",
+    "correlation_id",
+    "input_provenance",
+    "requested_tool",
+    "argument_summary",
+    "policy_decision",
+    "approval_reference",
+    "result",
+    "redaction_state",
+    "simulated_only"
+  ],
+  "redacted_fields": [
+    "credential",
+    "authentication_token",
+    "raw_profile",
+    "private_reasoning"
+  ],
+  "credential_placeholder": "<TRAINING_SECRET_NOT_USED>"
+}
